@@ -1,0 +1,8 @@
+# XoneK3-Rekordbox MIDI Bridge — Python dependencies
+#
+# Works with Python 3.9 or newer (tested with 3.9 and 3.14). Where python-rtmidi has no wheel
+# (3.13+), pip compiles it by itself with Apple's Command Line Tools (xcode-select --install).
+
+mido>=1.3,<2
+python-rtmidi>=1.5,<2
+PyYAML>=6,<7

@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="884" viewBox="0 0 1150 884" role="img" aria-labelledby="t d">
+<title id="t">Xone:K3 control layout for Rekordbox</title><desc id="d">Two drawings of the K3 with the function of every control: Layer 1 for mixing and Layer 2 for effects.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #f1f5f5 }
+  .h { font-size: 25px; font-weight: 700 } .hs { font-size: 25px; font-weight: 400; fill: #a9b6b8 }
+  .l { font-size: 18px; font-weight: 600 } .d { font-size: 15px; fill: #b9c5c7 }
+  .n { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #dfe7e7 } .k { font-size: 11.5px; font-weight: 700; text-anchor: middle; letter-spacing: .3px }
+  .c { font-size: 10.5px; font-weight: 700; text-anchor: middle }
+  .w { fill: none; stroke: #7f8d90; stroke-width: 1.5 }
+</style>
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#414e51"/><stop offset="1" stop-color="#293335"/></linearGradient>
+  <g id="enc"><circle r="20" fill="none" stroke="#c4cecf" stroke-width="4" stroke-dasharray="1.4 9.07"/><circle r="15" fill="#0a0c0d" stroke="#1d2426" stroke-width="2"/><circle r="10.5" fill="none" stroke="#2c3538"/></g>
+  <g id="pot"><path d="M-13.8 13.8A19.5 19.5 0 1 1 13.8 13.8" fill="none" stroke="#c4cecf" stroke-width="3" stroke-dasharray="6 3.2"/><circle r="14.5" fill="#0a0c0d" stroke="#1d2426" stroke-width="2"/><path d="M0-12.5V-3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+  <g id="enc0"><circle r="15" fill="#2a3436" stroke="#4b585b" stroke-width="1.5"/></g>
+  <g id="pot0"><circle r="14.5" fill="#2a3436" stroke="#4b585b" stroke-width="1.5"/><path d="M0-11V-4" stroke="#4b585b" stroke-width="2.2" stroke-linecap="round"/></g>
+  <g id="btn"><rect x="-18" y="-10.5" width="36" height="21" rx="4" fill="#0a0c0d" stroke="currentColor" stroke-width="2"/><path d="M-7 0H7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g>
+  <g id="btn0"><rect x="-18" y="-10.5" width="36" height="21" rx="4" fill="#2a3436" stroke="#4b585b" stroke-width="1.5"/></g>
+  <g id="cap"><path d="M0-55V55" stroke="#0a0c0d" stroke-width="7" stroke-linecap="round"/><rect x="-11" y="-20" width="22" height="40" rx="5" fill="#111517" stroke="#4b585b"/><path d="M-10 0H10" stroke="#fff" stroke-width="2.4"/></g>
+  <g id="cap0"><path d="M0-55V55" stroke="#222b2d" stroke-width="7" stroke-linecap="round"/><rect x="-11" y="-20" width="22" height="40" rx="5" fill="#2a3436" stroke="#4b585b" stroke-width="1.5"/></g>
+  <g id="shift"><rect y="-14" width="48" height="19" rx="4.5" fill="none" stroke="#b9c5c7" stroke-width="1.3"/><text class="k" x="24.2">SHIFT</text></g>
+</defs>
+<rect x=".75" y=".75" width="1148.5" height="882.5" rx="18" fill="#12181a" stroke="#2c373a" stroke-width="1.5"/>
+
+<!-- Layer 1 -->
+<rect x="26" y="33" width="19" height="19" rx="4" fill="#ff2d2d"/><text class="h" x="56" y="51">Layer 1 <tspan class="hs">mixing</tspan></text>
+<rect x="26" y="82" width="244" height="706" rx="24" fill="url(#body)" stroke="#8d9a9c" stroke-width="2"/>
+<path d="M93 126V442M93 584V712M148 126V442M148 584V712M203 126V442M203 584V712" stroke="#8d9a9c" stroke-opacity=".55"/>
+<text class="n" x="65.5" y="111">1</text>
+<text class="n" x="120.5" y="111">2</text>
+<text class="n" x="175.5" y="111">3</text>
+<text class="n" x="230.5" y="111">4</text>
+<path class="w" d="M244.5 150H284"/>
+<path class="w" d="M244.5 234H284"/>
+<path class="w" d="M244.5 312H284"/>
+<path class="w" d="M244.5 390H284"/>
+<path class="w" d="M244.5 270H284"/>
+<path class="w" d="M244.5 348H284"/>
+<path class="w" d="M244.5 426H284"/>
+<path class="w" d="M244.5 598H284"/>
+<path class="w" d="M244.5 631H284"/>
+<path class="w" d="M244.5 664H284"/>
+<path class="w" d="M244.5 697H284"/>
+<path class="w" d="M238.5 509H284"/>
+<path class="w" d="M252.5 750H284"/>
+<path class="w" d="M241.5 106H284"/>
+<path class="w" d="M175.5 762V806q0 6 6 6H284"/>
+<path class="w" d="M65.5 768V822"/>
+<use href="#enc" x="65.5" y="150"/>
+<rect x="54.5" y="175" width="22" height="8" rx="2.5" fill="#ff2d2d"/>
+<use href="#pot" x="65.5" y="234"/>
+<use href="#btn" x="65.5" y="270" color="#ff2d2d"/>
+<use href="#pot" x="65.5" y="312"/>
+<use href="#btn" x="65.5" y="348" color="#ff2d2d"/>
+<use href="#pot" x="65.5" y="390"/>
+<use href="#btn" x="65.5" y="426" color="#ff2d2d"/>
+<use href="#cap" x="65.5" y="509"/>
+<use href="#btn" x="65.5" y="598" color="#ff2d2d"/>
+<use href="#btn" x="65.5" y="631" color="#ff2d2d"/>
+<use href="#btn" x="65.5" y="664" color="#ffaa00"/>
+<use href="#btn" x="65.5" y="697" color="#22e02b"/>
+<use href="#enc" x="120.5" y="150"/>
+<rect x="109.5" y="175" width="22" height="8" rx="2.5" fill="#ff2d2d"/>
+<use href="#pot" x="120.5" y="234"/>
+<use href="#btn" x="120.5" y="270" color="#ff2d2d"/>
+<use href="#pot" x="120.5" y="312"/>
+<use href="#btn" x="120.5" y="348" color="#ff2d2d"/>
+<use href="#pot" x="120.5" y="390"/>
+<use href="#btn" x="120.5" y="426" color="#ff2d2d"/>
+<use href="#cap" x="120.5" y="509"/>
+<use href="#btn" x="120.5" y="598" color="#ff2d2d"/>
+<use href="#btn" x="120.5" y="631" color="#ff2d2d"/>
+<use href="#btn" x="120.5" y="664" color="#ffaa00"/>
+<use href="#btn" x="120.5" y="697" color="#22e02b"/>
+<use href="#enc" x="175.5" y="150"/>
+<rect x="164.5" y="175" width="22" height="8" rx="2.5" fill="#ff2d2d"/>
+<use href="#pot" x="175.5" y="234"/>
+<use href="#btn" x="175.5" y="270" color="#ff2d2d"/>
+<use href="#pot" x="175.5" y="312"/>
+<use href="#btn" x="175.5" y="348" color="#ff2d2d"/>
+<use href="#pot" x="175.5" y="390"/>
+<use href="#btn" x="175.5" y="426" color="#ff2d2d"/>
+<use href="#cap" x="175.5" y="509"/>
+<use href="#btn" x="175.5" y="598" color="#ff2d2d"/>
+<use href="#btn" x="175.5" y="631" color="#ff2d2d"/>
+<use href="#btn" x="175.5" y="664" color="#ffaa00"/>
+<use href="#btn" x="175.5" y="697" color="#22e02b"/>
+<use href="#enc" x="230.5" y="150"/>
+<rect x="219.5" y="175" width="22" height="8" rx="2.5" fill="#ff2d2d"/>
+<use href="#pot" x="230.5" y="234"/>
+<use href="#btn" x="230.5" y="270" color="#ff2d2d"/>
+<use href="#pot" x="230.5" y="312"/>
+<use href="#btn" x="230.5" y="348" color="#ff2d2d"/>
+<use href="#pot" x="230.5" y="390"/>
+<use href="#btn" x="230.5" y="426" color="#ff2d2d"/>
+<use href="#cap" x="230.5" y="509"/>
+<use href="#btn" x="230.5" y="598" color="#ff2d2d"/>
+<use href="#btn" x="230.5" y="631" color="#ff2d2d"/>
+<use href="#btn" x="230.5" y="664" color="#ffaa00"/>
+<use href="#btn" x="230.5" y="697" color="#22e02b"/>
+<rect x="43.5" y="730" width="44" height="40" rx="5" fill="#0a0c0d" stroke="#ff2d2d" stroke-width="2"/>
+<text class="c" x="65.5" y="754">LAYER</text>
+<use href="#enc0" x="120.5" y="750"/>
+<use href="#enc" x="175.5" y="750"/>
+<rect x="208.5" y="730" width="44" height="40" rx="5" fill="#0a0c0d" stroke="#ff2d2d" stroke-width="2"/>
+<text class="c" x="230.5" y="754">SHIFT</text>
+<text class="d" x="292" y="111">one column per deck</text>
+<text class="l" x="292" y="136">Loop</text>
+<text class="d" x="292" y="156">turn: size  ·  push: on / off</text>
+<use href="#shift" x="292" y="178"/>
+<text class="d" x="348" y="178">turn: move through the track</text>
+<use href="#shift" x="292" y="200"/>
+<text class="d" x="348" y="200">push: load the selected track</text>
+<text class="l" x="292" y="240">EQ high</text>
+<text class="l" x="292" y="276">High kill</text>
+<text class="l" x="292" y="318">EQ mid</text>
+<text class="l" x="292" y="354">Mid kill</text>
+<text class="l" x="292" y="396">EQ low</text>
+<text class="l" x="292" y="432">Low kill</text>
+<text class="l" x="292" y="515">Volume</text>
+<text class="l" x="292" y="604">Headphone cue</text>
+<text class="l" x="292" y="637">Sync</text>
+<text class="l" x="292" y="670">Cue (hold)</text>
+<text class="l" x="292" y="703">Play / pause</text>
+<text class="l" x="292" y="745">Shift</text>
+<use href="#shift" x="292" y="767"/>
+<text class="d" x="348" y="767">= while holding this button</text>
+<text class="l" x="292" y="818">Browse</text>
+<text class="d" x="292" y="839">turn: scroll  ·  push: open folder</text>
+<use href="#shift" x="292" y="862"/>
+<text class="d" x="348" y="862">push: go back</text>
+<text class="d" x="30" y="840">Layer: go to the next layer</text>
+
+<!-- Layer 2 -->
+<rect x="592" y="33" width="19" height="19" rx="4" fill="#ffaa00"/><text class="h" x="622" y="51">Layer 2 <tspan class="hs">effects</tspan></text>
+<rect x="592" y="82" width="244" height="706" rx="24" fill="url(#body)" stroke="#8d9a9c" stroke-width="2"/>
+<path d="M659 126V442M659 584V712M714 126V442M714 584V712M769 126V442M769 584V712" stroke="#8d9a9c" stroke-opacity=".55"/>
+<text class="n" x="631.5" y="111">1</text>
+<text class="n" x="686.5" y="111">2</text>
+<text class="n" x="741.5" y="111">3</text>
+<text class="n" x="796.5" y="111">4</text>
+<path class="w" d="M700.5 150H850"/>
+<path class="w" d="M810.5 234H850"/>
+<path class="w" d="M700.5 270H850"/>
+<path class="w" d="M700.5 312H850"/>
+<use href="#enc" x="631.5" y="150"/>
+<rect x="620.5" y="175" width="22" height="8" rx="2.5" fill="#ffaa00"/>
+<use href="#pot" x="631.5" y="234"/>
+<use href="#btn" x="631.5" y="270" color="#ffaa00"/>
+<use href="#pot" x="631.5" y="312"/>
+<use href="#btn0" x="631.5" y="348"/>
+<use href="#pot0" x="631.5" y="390"/>
+<use href="#btn0" x="631.5" y="426"/>
+<use href="#cap0" x="631.5" y="509"/>
+<use href="#btn0" x="631.5" y="598"/>
+<use href="#btn0" x="631.5" y="631"/>
+<use href="#btn0" x="631.5" y="664"/>
+<use href="#btn0" x="631.5" y="697"/>
+<use href="#enc" x="686.5" y="150"/>
+<rect x="675.5" y="175" width="22" height="8" rx="2.5" fill="#ffaa00"/>
+<use href="#pot" x="686.5" y="234"/>
+<use href="#btn" x="686.5" y="270" color="#ffaa00"/>
+<use href="#pot" x="686.5" y="312"/>
+<use href="#btn0" x="686.5" y="348"/>
+<use href="#pot0" x="686.5" y="390"/>
+<use href="#btn0" x="686.5" y="426"/>
+<use href="#cap0" x="686.5" y="509"/>
+<use href="#btn0" x="686.5" y="598"/>
+<use href="#btn0" x="686.5" y="631"/>
+<use href="#btn0" x="686.5" y="664"/>
+<use href="#btn0" x="686.5" y="697"/>
+<use href="#enc0" x="741.5" y="150"/>
+<rect x="730.5" y="175" width="22" height="8" rx="2.5" fill="#2a3436" stroke="#4b585b"/>
+<use href="#pot" x="741.5" y="234"/>
+<use href="#btn0" x="741.5" y="270"/>
+<use href="#pot0" x="741.5" y="312"/>
+<use href="#btn0" x="741.5" y="348"/>
+<use href="#pot0" x="741.5" y="390"/>
+<use href="#btn0" x="741.5" y="426"/>
+<use href="#cap0" x="741.5" y="509"/>
+<use href="#btn0" x="741.5" y="598"/>
+<use href="#btn0" x="741.5" y="631"/>
+<use href="#btn0" x="741.5" y="664"/>
+<use href="#btn0" x="741.5" y="697"/>
+<use href="#enc0" x="796.5" y="150"/>
+<rect x="785.5" y="175" width="22" height="8" rx="2.5" fill="#2a3436" stroke="#4b585b"/>
+<use href="#pot" x="796.5" y="234"/>
+<use href="#btn0" x="796.5" y="270"/>
+<use href="#pot0" x="796.5" y="312"/>
+<use href="#btn0" x="796.5" y="348"/>
+<use href="#pot0" x="796.5" y="390"/>
+<use href="#btn0" x="796.5" y="426"/>
+<use href="#cap0" x="796.5" y="509"/>
+<use href="#btn0" x="796.5" y="598"/>
+<use href="#btn0" x="796.5" y="631"/>
+<use href="#btn0" x="796.5" y="664"/>
+<use href="#btn0" x="796.5" y="697"/>
+<rect x="609.5" y="730" width="44" height="40" rx="5" fill="#0a0c0d" stroke="#ffaa00" stroke-width="2"/>
+<text class="c" x="631.5" y="754">LAYER</text>
+<use href="#enc0" x="686.5" y="750"/>
+<use href="#enc0" x="741.5" y="750"/>
+<rect x="774.5" y="730" width="44" height="40" rx="5" fill="#0a0c0d" stroke="#ffaa00" stroke-width="2"/>
+<text class="c" x="796.5" y="754">SHIFT</text>
+<text class="l" x="858" y="142">Beat FX 1 and 2</text>
+<text class="d" x="858" y="162">turn: beat / time  ·  push: next effect</text>
+<use href="#shift" x="858" y="184"/>
+<text class="d" x="914" y="184">turn: choose its deck (1 to 4)</text>
+<text class="l" x="858" y="231">Filter (Color FX)</text>
+<text class="d" x="858" y="250">one per deck, centre = off</text>
+<text class="l" x="858" y="276">Beat FX on / off</text>
+<text class="l" x="858" y="318">Beat FX amount</text>
+<path class="w" d="M842 338h8V707h-8"/>
+<text class="l" x="862" y="506">Not used in Layer 2</text>
+<text class="d" x="862" y="528">Go back to Layer 1 for EQ,</text>
+<text class="d" x="862" y="548">volume, cue, play and browsing.</text>
+</svg>

@@ -1,0 +1,162 @@
+# INPUT map: what each Xone K3 control sends (Layer 1, the current factory settings).
+# Pattern: +1 per column (deck). Col 1..4 = positions 0..3 in each list.
+#
+# Channel CONFIRMED with monitor.py (July 2026): the K3 sends on channel 15 (1-based) = nibble 0xE.
+# In mido (0-based) that's channel 14, NOT hex F/16.
+# The router doesn't filter by channel: it identifies each control by its CC/Note number.
+device:
+  name: "Xone K3"
+  midi_channel: 15        # 1-based (as the editor shows it). In mido/0-based = 14.
+  # Set this to `true` if you turned on Latching Layers in the K3 (Layer 2, the effects, needs them).
+  # With `false`, Play lights green and Cue orange. With `true`, they use Layer 1's colour.
+  latching_layers: false
+  # The SHIFT button sends a DIFFERENT note in each layer (Latching Layers): 15 in Layer 1, 19 in
+  # Layer 2 (+4 pattern, like the LAYER button: 12/16/20). They all count as SHIFT.
+  shift_note: [15, 19]
+
+# Each control lists its numbers by column (deck 1, 2, 3, 4).
+controls:
+  encoder_turn:
+    label: "Encoder TURN (Loop Size)"
+    type: cc
+    kind: relative
+    cc: [0, 1, 2, 3]
+
+  encoder_push:
+    label: "Encoder PUSH (Loop On/Off)"
+    type: note
+    kind: trigger
+    note: [52, 53, 54, 55]
+
+  # 'default' = a safe value for the FIRST start (nothing saved yet).
+  # EQ in the centre (64 = neutral, no cut or boost); fader down (0 = silence).
+  eq_high:
+    label: "EQ HIGH"
+    type: cc
+    kind: absolute        # 0-127
+    cc: [4, 5, 6, 7]
+    default: 64
+
+  eq_mid:
+    label: "EQ MID"
+    type: cc
+    kind: absolute
+    cc: [8, 9, 10, 11]
+    default: 64
+
+  eq_low:
+    label: "EQ LOW"
+    type: cc
+    kind: absolute
+    cc: [12, 13, 14, 15]
+    default: 64
+
+  fader:
+    label: "Fader (Volume)"
+    type: cc
+    kind: absolute
+    cc: [16, 17, 18, 19]
+    default: 0
+
+  play_pause:
+    label: "Play/Pause"
+    type: note
+    kind: trigger
+    note: [24, 25, 26, 27]
+    # LED colours as on the DDJ-SX: Play green and Cue orange. With the K3's Latching Layers off and
+    # the factory map, the Layer 1 note lights the button red, the Layer 2 note orange and the Layer 3
+    # note green. `led_note` is sent INSTEAD OF the normal note: with both together, the K3 sometimes
+    # shows the other colour. With `latching_layers: true` (above) it isn't used.
+    # To go back to a single colour, delete the `led_note` lines.
+    led_note: [96, 97, 98, 99]     # Layer 3 = green
+
+  cue:
+    label: "Cue (hold)"
+    type: note
+    kind: gate            # note on when pressed, off when released
+    note: [28, 29, 30, 31]
+    led_note: [64, 65, 66, 67]     # Layer 2 = orange (see play_pause)
+
+  sync:
+    label: "Sync"
+    type: note
+    kind: trigger
+    note: [32, 33, 34, 35]
+
+  # Bottom grid, row 1 (columns 1-4) -> Headphone Cue per deck.
+  headphone_cue:
+    label: "Headphone Cue (grid row 1)"
+    type: note
+    kind: trigger
+    note: [36, 37, 38, 39]
+
+  # EQ Kill: the switches next to each EQ knob. Each button kills/restores that band of the deck.
+  eq_high_kill:
+    label: "EQ High Kill"
+    type: note
+    kind: trigger
+    note: [48, 49, 50, 51]
+  eq_mid_kill:
+    label: "EQ Mid Kill"
+    type: note
+    kind: trigger
+    note: [44, 45, 46, 47]
+  eq_low_kill:
+    label: "EQ Low Kill"
+    type: note
+    kind: trigger
+    note: [40, 41, 42, 43]
+
+  # --- Layer 2 (FX) — the codes the K3 sends in Layer 2 (Latching Layers = "All Controls").
+  # They're only sent in Layer 2, so they don't clash with Layer 1's.
+  # Layout ("Option B"): each column's TOP knob = Sound Color FX per channel (filter);
+  # encoder col 1/2 = Beat FX1/FX2 (select+beat); 2nd knob col 1/2 = depth; 1st button col 1/2 = on/off.
+  # Codes confirmed with monitor.py in Layer 2 (July 2026).
+
+  # Sound Color FX (the TOP knob, one per column) -> filter/colour for channels 1-4.
+  # Absolute: centre (64) = filter off; the effect is on either side (depending on the type set in Rekordbox).
+  cfx:
+    label: "Sound Color FX (top knob, per channel)"
+    type: cc
+    kind: absolute
+    cc: [26, 27, 28, 29]
+    default: 64
+
+  fx_select:                 # Encoder PUSH (L2) col 1/2 -> change FX1/FX2's effect
+    label: "FX Select (L2 encoder push col1/2)"
+    type: note
+    kind: trigger
+    note: [88, 89]
+  fx_beat:                   # Encoder TURN (L2) col 1/2 -> FX1/FX2's beat/time
+    label: "FX Beat/Time (L2 encoder turn col1/2)"
+    type: cc
+    kind: relative
+    cc: [22, 23]
+  fx_depth:                  # 2nd knob (L2) col 1/2 -> how much of FX1/FX2
+    label: "FX Depth (L2 2nd knob col1/2)"
+    type: cc
+    kind: absolute
+    cc: [30, 31]
+  fx_onoff:                  # 1st button (L2) col 1/2 -> turns FX1/FX2 on/off
+    label: "FX On/Off (L2 button col1/2)"
+    type: note
+    kind: trigger
+    note: [84, 85]
+
+  # SCROLL encoder (turn) -> Browse. It's a GLOBAL control (just one, not one per deck).
+  browse:
+    label: "Browse (scroll turn)"
+    type: cc
+    kind: relative
+    cc: [21]
+
+  # SCROLL encoder (push) -> Forward (enter a folder). With SHIFT -> Back (to the tree on the left).
+  scroll_push:
+    label: "Scroll push (browser Forward/Back)"
+    type: note
+    kind: trigger
+    note: [14]
+
+# SHIFT + Encoder PUSH (col X) = Load Track to Deck X. The push's note (52-55) is the same with SHIFT;
+# the bridge keeps the shift_pressed state and uses shift_map (see rekordbox_target.yaml).
+# The rest of the bottom grid is free for Hot Cues or other functions.

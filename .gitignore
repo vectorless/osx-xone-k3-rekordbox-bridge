@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Executable build (PyInstaller, see build_mac.sh)
+build/
+dist/
+
+# Runtime state (remembered fader/knob positions)
+state/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

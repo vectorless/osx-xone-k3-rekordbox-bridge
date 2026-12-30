@@ -1,0 +1,128 @@
+# OUTPUT map (target): which "Pioneer" MIDI message to emulate for each function.
+#
+# Emulated device: DDJ-SX (full controller, Serato/rekordbox).
+# Why the DDJ-SX and not the DDJ-1000:
+#   - In the DDJ-1000's profile the channel fader is COMMENTED OUT (#ChannelFader): on the real
+#     hardware it's an analogue fader that Rekordbox doesn't listen to over MIDI -> your K3's fader
+#     would do nothing.
+#   - On the DDJ-SX the ChannelFader (CC 0x13) is ACTIVE -> your fader moves the real volume.
+#   - Play/Cue/Sync/EQ use the SAME codes as on the DDJ-1000, so you lose nothing.
+#   - It's the route already proven by davr (with the DDJ-SX) using the virtual port technique.
+# The target is INTERCHANGEABLE: if you want 4 native DDJ-1000-style decks later, change this file.
+# Nothing else.
+#
+# Pioneer convention: each DECK = one MIDI channel.
+#   deck1 -> ch1, deck2 -> ch2, deck3 -> ch3, deck4 -> ch4
+#   (in mido, channels are 0-based: deck1=0, deck2=1, deck3=2, deck4=3)
+# Numbers are DECIMAL (the official CSV has them in hex; here they're ints).
+
+target:
+  # EXACT name of the virtual port: Rekordbox recognises the device by its name. With "DDJ-SX2",
+  # Rekordbox 7.3.0 detects it but doesn't send it any LEDs (measured on 27 December 2026).
+  device_name: "PIONEER DDJ-SX"
+  deck_to_channel: [0, 1, 2, 3]    # deck 1..4 -> 0-based MIDI channel
+
+# Each key matches a control in config/xone_k3_input.yaml.
+map:
+  play_pause:   { type: note, number: 11 }   # 0x0B  PlayPause
+  cue:          { type: note, number: 12 }   # 0x0C  Cue (set / play from cue)
+  sync:         { type: note, number: 88 }   # 0x58  Sync On/Off
+  # These are "KnobSliderHiRes" (14-bit) on the DDJ-SX: Rekordbox expects MSB on CC N + LSB on CC N+32.
+  # hires: true -> the router sends BOTH messages. Without it, the control barely moves.
+  eq_high:      { type: cc,   number: 7,  hires: true }   # 0x07  EQ High  (LSB on CC 39)
+  eq_mid:       { type: cc,   number: 11, hires: true }   # 0x0B  EQ Mid   (LSB on CC 43)
+  eq_low:       { type: cc,   number: 15, hires: true }   # 0x0F  EQ Low   (LSB on CC 47)
+  fader:        { type: cc,   number: 19, hires: true }   # 0x13  ChannelFader, volume (LSB on CC 51)
+
+  # EQ Kill: the button kills/restores that band. The router sends the EQ band to 0 and restores it
+  # to the knob's position (reusing the position memory). `kill` = the EQ function.
+  eq_high_kill: { kill: eq_high }
+  eq_mid_kill:  { kill: eq_mid }
+  eq_low_kill:  { kill: eq_low }
+
+  # --- Layer 2 (FX) — "Option B" layout (real codes from the DDJ-SX's official CSV) ---
+  #
+  # Sound Color FX (filter per channel): one CC per channel, ALL on channel 6 (mido). HiRes.
+  # CFXParameterCH1..CH4 = B617..B61A -> CC 23/24/25/26. col1->CH1 ... col4->CH4.
+  # Centre (64) = filter off. It's the "most used" effect in progressive (filter per channel).
+  cfx:
+    type: cc
+    channel: 6
+    numbers: [23, 24, 25, 26]   # CFXParameterCH1..CH4
+    hires: true
+
+  # Beat FX: col1 = FX1 (channel 4), col2 = FX2 (channel 5). Same codes, different channel.
+  # FX1: Select 9463 / On 9447 / Depth B402 / Beat B400.  FX2: 9563 / 9547 / B502 / B500.
+  fx_select: { type: note, number: 99, channels: [4, 5] }              # 0x63  FXx-1 Select (next effect)
+  fx_onoff:  { type: note, number: 71, channels: [4, 5] }              # 0x47  FXx-1 On/Off
+  fx_depth:  { type: cc,   number: 2,  channels: [4, 5], hires: true } # 0x02  FXx-1 Depth (amount)
+  fx_beat:                                                             # 0x00  FXx Beat up/down (Rotary)
+    relative: true
+    channels: [4, 5]
+    cw:  { type: cc, number: 0, value: 1 }     # beat "up" (longer effect)
+    ccw: { type: cc, number: 0, value: 127 }   # beat "down" (shorter)
+  encoder_push: { type: note, number: 20 }    # 0x14  AutoLoop On/Off  (your "Loop On/Off")
+
+  # The K3's encoder TURN is RELATIVE. Each step one way or the other triggers half/double:
+  encoder_turn:
+    relative: true
+    ccw: { type: note, number: 18 }   # 0x12  LoopHalf   (shorter loop)
+    cw:  { type: note, number: 19 }   # 0x13  LoopDouble (longer loop)
+
+  # Headphone Cue per deck (channel = deck). It has feedback -> the K3's LED lights up by itself.
+  headphone_cue: { type: note, number: 84 }   # 0x54  Headphone CUE On/Off
+
+  # Browse (library navigation). A GLOBAL control on channel 7 (mido 6), the "browser" section.
+  # The K3's relative scroll triggers one step each way (the DDJ's Rotary: 1 = one way, 127 = the other).
+  browse:
+    relative: true
+    channel: 6                              # channel 7 when 1-based; browser section
+    cw:  { type: cc, number: 64, value: 1 }    # 0x40  Browse rotary
+    ccw: { type: cc, number: 64, value: 127 }
+
+  # SCROLL push -> Forward (open/enter a folder). The browser's channel 7 (mido 6).
+  scroll_push: { type: note, number: 65, channel: 6 }   # 0x41  Library Forward (Folder Open)
+
+# With SHIFT held (the K3's note 15), these controls use an alternative target.
+# SHIFT + Encoder PUSH (col X) = Load Track to Deck X. On the DDJ-SX, Load is on channel 7 (mido 6)
+# and the NOTE sets the DECK (not the channel): 70/71/72/73 = deck 1/2/3/4.
+shift_map:
+  # SHIFT + Encoder TURN (col X) = JogSearch (scrub/seek in the track) on Deck X.
+  # Per deck (no fixed channel -> uses the deck's). JogSearch is "Difference" (relative):
+  # value = signed step, in two's complement (8 = +8, 120 = -8).
+  # 'value' sets the scrub SPEED: a bigger step (16 and 112) is faster, a smaller one (4 and 124) finer.
+  encoder_turn:
+    relative: true
+    cw:  { type: cc, number: 31, value: 120 }   # 0x1F  JogSearch FORWARD (right) — JogSearch inverts the sign
+    ccw: { type: cc, number: 31, value: 8 }     # 0x1F  JogSearch BACK (left)
+
+  encoder_push:
+    type: note
+    kind: trigger
+    channel: 6
+    notes: [70, 71, 72, 73]   # 0x46-0x49  Load to Deck 1-4
+  scroll_push:                 # SHIFT + SCROLL push = Back (up a level / close the folder)
+    type: note
+    kind: trigger
+    channel: 6
+    number: 101               # 0x65  Library Back (Folder Close)
+
+  # SHIFT + Encoder TURN (Layer 2, col 1/2) = cycle the Beat FX's assigned channel:
+  # CH1 -> 2 -> 3 -> 4 -> CH1. The DDJ-SX only exposes CH1-4 over MIDI (Master is GUI-only).
+  # `cycle` = each unit's assign notes (FX1, FX2), on channel 7 (mido 6). The bridge keeps the current
+  # index (starting at FX1->CH1, FX2->CH2, like Rekordbox) and corrects it from Rekordbox's feedback.
+  # FX1Assign1-4 = 964C-964F (76-79); FX2Assign1-4 = 9650-9653 (80-83).
+  fx_beat:
+    channel: 6
+    cycle:
+      - [76, 77, 78, 79]   # FX1 -> CH1/2/3/4
+      - [80, 81, 82, 83]   # FX2 -> CH1/2/3/4
+
+# States the bridge FORCES ON at startup, so it's plug-and-play on any Mac.
+# The bridge reads the real state from the feedback and only acts if it's OFF (no double toggle).
+# It does this ONCE at the start; if you turn them off by hand later, it leaves them alone.
+#   scope: per_deck -> enforced on each deck (1-4) separately
+#   scope: once     -> enforced only once (for truly global toggles)
+# Quantize isn't here because the DDJ-SX doesn't have it: turn it on with the mouse.
+startup_enable:
+  master_tempo: { type: note, number: 26,  scope: per_deck }   # 0x1A  MasterTempo/KeyLock On/Off
